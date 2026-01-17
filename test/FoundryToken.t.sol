@@ -16,6 +16,9 @@ contract FoundryTokenTest is Test {
     address alice;
     address bob;
 
+    // Event declaration for testing
+    event TokensMinted(address indexed to, uint256 amount);
+
     function setUp() public {
         owner = address(this);
         alice = address(0xA11CE);
@@ -140,7 +143,7 @@ contract FoundryTokenTest is Test {
         uint256 mintAmount = 100 * 10 ** token.decimals();
 
         vm.expectEmit(true, false, false, true);
-        emit FoundryToken.TokensMinted(alice, mintAmount);
+        emit TokensMinted(alice, mintAmount);
         
         token.mint(alice, mintAmount);
     }
@@ -148,7 +151,7 @@ contract FoundryTokenTest is Test {
     function test_MintToZeroAddressReverts() public {
         uint256 mintAmount = 100 * 10 ** token.decimals();
         
-        vm.expectRevert();
+        vm.expectRevert("FoundryToken: mint to zero address");
         token.mint(address(0), mintAmount);
     }
 

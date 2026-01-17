@@ -5,6 +5,11 @@ broadcast/
 .env
 foundry.lock
 
+# Node (not needed for Foundry, but ignore if present)
+node_modules/
+yarn.lock
+package-lock.json
+
 # OS / Editor
 .DS_Store
 Thumbs.db

@@ -28,7 +28,8 @@ contract FoundryToken is ERC20, Ownable {
      * @param to The address that will receive the minted tokens
      * @param amount The amount of tokens to mint (in wei units)
      */
-    function mint(address to, uint256 amount) public onlyOwner {
+    function mint(address to, uint256 amount) external onlyOwner {
+        require(to != address(0), "FoundryToken: mint to zero address");
         _mint(to, amount);
         emit TokensMinted(to, amount);
     }
