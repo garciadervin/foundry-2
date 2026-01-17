@@ -1,0 +1,10 @@
+# Foundry
+out/
+cache/
+broadcast/
+.env
+foundry.lock
+
+# OS / Editor
+.DS_Store
+Thumbs.db
